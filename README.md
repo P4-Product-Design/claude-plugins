@@ -36,6 +36,7 @@ Swap in any plugin name from the table below.
 | [figma-to-optimizely](plugins/figma-to-optimizely) | Turns a Figma design into an Optimizely Web Experiment widget (HTML, CSS, JS, widget.json) with a local preview. | Andy Ramos |
 | [figma-to-shopify-liquid](plugins/figma-to-shopify-liquid) | Converts a Swolverine Figma design into a pixel-exact Shopify Liquid section or block, with matching docs and a static preview. | Chance Chipman |
 | [p4-publisher](plugins/p4-publisher) | Adds your plugin or skill to this marketplace, or publishes an update to one, with every check run first. | Chance Chipman |
+| [paid-page-updates](plugins/paid-page-updates) | Checks the NCOA, AARP and Fortune paid pages for brand promo changes, audits links, and logs updates to the sprint ticket and promo calendar. | Luke Roosa |
 | [product-block-gatherer](plugins/product-block-gatherer) | Gathers and fills product block data for Fortune Shop and NCOA Shop pages, as a Word document. | Audrey McGlynn |
 | [qual-research-simulator](plugins/qual-research-simulator) | Runs a Figma design past data-grounded personas, like a simulated usability study. | Audrey McGlynn |
 | [swolverine-product-photos](plugins/swolverine-product-photos) | Turns raw Swolverine studio shots into website-ready product images with no generative fill. Needs a Mac with Photoshop 2026. | Chance Chipman |
