@@ -28,7 +28,7 @@ The document has three sections in this order:
 - Deal (label + description + source URL where the deal was found; if no deal exists write "No deal exists for this brand")
 
 ### 2. Product Block Lite (summary card)
-- PBL Bullets: 4 short highlight bullets (key specs or differentiators)
+- PBL Bullets: 4 short highlight bullets (3 for Hair Loss), leading with the product's most distinct differentiators
 
 ### 3. Foundational Product Block (full review card)
 - Product Tags: 3 short tags based on objective, verifiable facts about the product (e.g. "Oral and Topical", "Fast Shipping", "NSF Certified"). Tags must not overlap with or echo any label used in the Who It's For grid. Tags should describe what the product is or has, not who it is for or why someone should buy it. Never use subjective or editorial language in tags.
@@ -131,7 +131,7 @@ If no Organic Link exists, write Pros, Cons, Bottom Line, and Who It's For from 
 - Customer Rating / Site Score (from the page; or placeholder for by-product categories)
 - Brand, Product Name
 - Deal: label, description (no prices), and source URL. If no deal exists, write "No deal exists for this brand"
-- PBL Bullets: 4 highlight bullets
+- PBL Bullets: 4 highlight bullets (3 for Hair Loss)
 - Product Tags: 3 short tags
 - All Product Overview grid values (per category template)
 - All Who It's For grid values (per category template)
@@ -145,7 +145,7 @@ If no Organic Link exists, write Pros, Cons, Bottom Line, and Who It's For from 
 Every section of the document serves a distinct purpose and should introduce new information about the product. Before writing each section, check what has already been covered and ensure the new section adds something different. Use this as a guide:
 
 - **Product Tags** — objective, factual attributes about the product itself (what it is, what it contains, how it is certified)
-- **PBL Bullets** — the four most compelling user-facing benefits, framed simply
+- **PBL Bullets** — the product's most distinct, specific differentiators, framed simply (see "Lead with distinct differentiators" below)
 - **Product Overview Grid** — raw specs and factual product details (values, types, formats, features)
 - **Who It's For** — audience fit based on lifestyle, need, or use case. Should not repeat spec facts already in the Overview Grid or echo the Product Tags
 - **Pros** — specific positives reported by real users; should not restate what is already in the PBL Bullets or Overview Grid
@@ -159,6 +159,32 @@ If completing a section would require repeating information already covered else
 > "I have enough information to complete most sections, but to avoid repeating the same points across Who It's For and Pros, I need more detail on how different types of users are experiencing this product. Could you share any additional user reviews, or a link to a review roundup for this product?"
 
 Do not pad sections with vague or generic content to avoid this — flag the gap instead.
+
+**Lead with distinct differentiators (PBL Bullets, Product Tags, Overview rows):**
+
+This approach won the Fortune "Hyper-Specific Key Features" A/B test on the hair loss paid pages (Dec 2026): CVR +11% (stat sig), with Keeps CVR +14% and Happy Head CVR +30%. Swapping common factors most brands share ("prescription and OTC," "access to licensed providers," "fast shipping") for each brand's most distinct, specific differentiator made products easier to tell apart and lifted conversions. Apply it to every category.
+
+Every PBL bullet and Product Tag should pass three checks:
+
+1. **Distinct:** no other brand on the same page can make the same claim. When Live Page URLs are provided, fetch each page and read every other product block on it (PBL bullets, tags, and every FPB tab) before using a claim; drop or reword any claim another brand on that page already makes. If the page doesn't exist yet, say so in the output and check against the brands the user lists, or flag that distinctness couldn't be verified. Specific is not the same as distinct: a 180-day guarantee is specific, but if another block on the page offers a 6-month guarantee, it is not a differentiator there.
+2. **Instantly clear:** a shopper understands it without decoding. Describe brand-coined product names instead of naming them (say "One spray combines finasteride, minoxidil, and tretinoin," not the brand's spray name). Don't lead with unfamiliar ingredients (ketoconazole, spironolactone) or acronyms most people won't know.
+3. **Big enough to choose on:** it changes whether someone would pick this product. Payment methods, shipping speed for a months-long treatment, or minor conveniences are distinct but too small; small differences raise questions instead of answering them.
+
+What ranks highest, in order:
+- **Concrete formula or format facts that match the product image.** Name recognizable drugs or ingredients rather than counts ("5-in-1 chew with dutasteride and minoxidil" beats "Up to 7 actives"), and never contradict what the photo shows (don't write "7 actives" next to a jar labeled 5-in-1).
+- **Who it's for, when the page's audience is already that group** ("A step up from finasteride alone"). Caution: on broad, mixed-audience pages, don't lead with a bullet that tells most readers "this isn't for you." In the same test, Hers' variation led with "Topical finasteride made for postmenopausal women"; it held up on the women's page but cut Hers' sales 18% on the general and PMax pages, where most readers weren't in that group. Put narrow-audience differentiators second, after a broadly appealing one.
+- **Risk reducers with exact terms** (guarantee length, "terms apply" when conditions exist).
+- **Proof points** (clinical stats, certifications), stated at the strength the source supports.
+
+When nothing passes all three checks, use a clear, accurate supporting bullet and accept one or two strong bullets plus a supporting one. Don't force a weak or risky claim.
+
+Claim accuracy:
+- Match the claim to its source: user-reported results stay user-reported ("Men report…"), never "Clinically shown…" unless the source says clinical.
+- Conditional guarantees get "terms apply."
+- Avoid comparative efficacy claims ("stronger than X") unless the brand substantiates them; "a step up from X" says the same thing more safely.
+- Write in plain, human phrasing ("40% denser and 43% thicker hair in clinical testing," not "+40% density, +43% thickness"), and avoid "X, not just Y" constructions.
+
+Sources, in order: every tab of the existing FPB (stronger differentiators are often buried in Who It's For, Pros, Specs, or Bottom Line, and new copy must not contradict any tab), then the brand's own site, then partner-supplied copy adjusted to these rules. Keep first-party tester notes out of PBL bullets for now; that is a separate, untested variable.
 
 ### Step 4: Flag any missing fields
 
@@ -196,7 +222,7 @@ PBL Bullets:
   * [bullet 1]
   * [bullet 2]
   * [bullet 3]
-  * [bullet 4]
+  * [bullet 4]   (omit for Hair Loss, which uses 3 bullets)
 
 -- FOUNDATIONAL PRODUCT BLOCK --
 Product Tags:       [tag 1] | [tag 2] | [tag 3]
@@ -261,7 +287,7 @@ If the user provides multiple products at once, repeat the full structure for ea
 - **Keep Product Tags short, scannable, and objective** — two or three words maximum per tag, regardless of category. Tags must be based on verifiable facts about the product (e.g. "Oral and Topical", "NSF Certified", "Fast Shipping", "Rechargeable Case"). Never use subjective or editorial language (e.g. avoid "Great Value", "Highly Rated", "Top Performer"). Tags must not overlap with or echo any label used in the Who It's For grid — they describe what the product is or has, not who it is for
 - **Keep Who It's For descriptions short** — one sentence, 15 words or fewer. Lead with the benefit
 - **Keep Pros and Cons short** — one punchy phrase per point, 12 words or fewer. No sub-clauses
-- **PBL Bullets should be benefit-led, not spec-led** — write for a general audience who may not know technical terms. Never reference proprietary technology names, version numbers, or spec labels (e.g. "VOCCLEAR 2.0", "Bluetooth 5.3", "IPX5") in PBL bullets. Instead, describe what the feature does for the user in plain language. Technical detail belongs in the Product Overview Grid, What You'll Love, or Pros. For brand-level blocks, the deal description can say "Save up to $X off"; for product-level blocks, use the specific product's deal amount
+- **PBL Bullets lead with the product's most distinct differentiator, in plain language** — follow "Lead with distinct differentiators" in Step 3. A specific fact that only this brand can claim beats a generic benefit every brand shares. Write for a general audience who may not know technical terms. Never reference proprietary technology names, version numbers, or spec labels (e.g. "VOCCLEAR 2.0", "Bluetooth 5.3", "IPX5") in PBL bullets. Instead, describe what the feature does for the user in plain language. Technical detail belongs in the Product Overview Grid, What You'll Love, or Pros. For brand-level blocks, the deal description can say "Save up to $X off"; for product-level blocks, use the specific product's deal amount
 - **For nutrition categories, the first PBL bullet is always the key nutrient per serving**, written in plain language as a statement of fact. Use the following format for each category:
   - Creatine: "[X] g of creatine per serving"
   - Protein Powder: "[X] g of protein per serving"
@@ -272,4 +298,5 @@ If the user provides multiple products at once, repeat the full structure for ea
 - **For TRT, the first PBL bullet is always what the program prescribes** — FDA-approved testosterone, compounded testosterone, both, or a non-testosterone medication such as enclomiphene — stated as fact, not benefit-framed. Base it on the active ingredient listed in the brand's safety information or product details, never on the product name: some programs brand enclomiphene as "Testosterone Rx." If the program prescribes no testosterone, say so. Examples: "Offers compounded testosterone injections", "Offers FDA-approved and compounded testosterone", "Prescribes enclomiphene, not testosterone". Then provide 3 additional benefit-led highlights as usual, following the normal PBL Bullet rules
 - **Subscribe and Save deal descriptions must follow this exact format** — "Subscribe and save for [X]% off" where [X] is the percentage. Never use variations like "Save [X]% when you subscribe" or "Subscribe to save [X]%"
 - **No repetition across sections** — each section must introduce information not already covered elsewhere in the document. Product Tags, PBL Bullets, Who It's For, Pros, Cons, and Bottom Line each serve a distinct purpose. If the same point would appear in two sections, cut it from the less appropriate one and find a different angle for that section instead
+- **Hair Loss uses 3 PBL bullets, not 4** — matching the live Fortune hair loss blocks and the tested Hyper-Specific Key Features copy.
 - **PBL Bullets must be short** — eight words or fewer per bullet. No asides, no qualifiers, no sub-clauses (e.g. avoid "even in noisy environments", "for extended use", "and more"). State the benefit, stop.
