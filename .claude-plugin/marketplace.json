@@ -39,6 +39,12 @@
       "category": "development"
     },
     {
+      "name": "optimizely-tests",
+      "source": "./plugins/optimizely-tests",
+      "description": "Runs an Optimizely test end to end: a stage-by-stage walkthrough from Plan to Close Out, variation code, click-event selectors, and the Slack posts for QA, launch and wrap-up.",
+      "category": "productivity"
+    },
+    {
       "name": "p4-publisher",
       "source": "./plugins/p4-publisher",
       "description": "Adds a new plugin to the P4 marketplace or publishes an update to an existing one, with every check run before the push.",

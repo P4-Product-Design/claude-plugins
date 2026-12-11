@@ -1,0 +1,10 @@
+{
+  "name": "optimizely-tests",
+  "version": "0.1.0",
+  "description": "Runs an Optimizely test end to end: a stage-by-stage walkthrough from Plan to Close Out, variation code, click-event selectors, and the Slack posts for QA, launch and wrap-up.",
+  "author": {
+    "name": "Carter Rathur",
+    "email": "carter.rathur@pillarfour.com"
+  },
+  "keywords": ["optimizely", "ab-testing", "experiments", "notion", "slack"]
+}
