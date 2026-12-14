@@ -1,21 +1,25 @@
 {
   "name": "design-audit",
-  "version": "0.2.0",
-  "description": "Audits a Figma design, live page, or email against best practices for its page type and UX laws, returns a prioritized list of user-behavior issues and research recommendations, then adds the notes to Figma.",
+  "version": "0.3.0",
+  "description": "Audits a Figma design, live page, local build, Claude artifact or email against best practices, UX laws, research on each block and past P4 tests, then returns prioritized user-behavior issues with the evidence behind each and adds the notes to Figma.",
   "author": {
     "name": "Chance Chipman",
     "email": "chance.chipman@pillarfour.com"
   },
   "keywords": [
+    "ab-tests",
     "accessibility",
     "audit",
     "conversion",
     "design-review",
     "email",
+    "evidence",
     "figma",
     "landing-page",
     "live-page",
+    "local-build",
     "pdp",
+    "research",
     "ux"
   ]
 }

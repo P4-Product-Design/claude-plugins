@@ -18,7 +18,13 @@ Judge the base level by the user behavior alone. Where the issue sits is already
 - **First-screen placement doesn't escalate.**
 - **Accessibility follows the same rule.**
 
-**Sanity check:** if more than a third of findings are Critical or High, re-score. Keep only issues that truly stop or turn away many users.
+**Past-test floor:** a finding that goes against a significant test on the same brand and the same channel is **at least High**, unless that test is Dated (`evidence.md`). It reaches Critical only if its base level is Critical.
+- **PMax vs other paid:** the floor needs a test from the same side. A non-PMax test on a PMax page, or the reverse, doesn't set it.
+- **Not significant, sister brand, qual, Dated or Unclear (a partial match):** no floor. Score by user behavior, and cite the test as evidence.
+
+**Sanity check:** if more than a third of findings are Critical or High, re-score. Keep only issues that truly stop or turn away many users. Findings held at High by the past-test floor don't count toward the third, and re-scoring never drops them below High.
+
+**Worth testing** items get no severity or effort. They're hypotheses, not issues.
 
 ## Effort
 
