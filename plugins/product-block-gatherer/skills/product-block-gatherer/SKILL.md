@@ -176,11 +176,18 @@ What ranks highest, in order:
 - **Risk reducers with exact terms** (guarantee length, "terms apply" when conditions exist).
 - **Proof points** (clinical stats, certifications), stated at the strength the source supports.
 
+Also:
+- **Name the product, don't just state a benefit.** Benefit-only bullets ("Targets the hormone behind male pattern thinning," "Helps slow shedding and fill in thinning") leave shoppers guessing what's in the bottle. Lead with what it is ("8% minoxidil and dutasteride, no pills needed").
+- **Don't lead with a weaker version of what competitors offer.** A risk reducer that loses side by side (a 60-day guarantee next to 180-day, 6-month and 365-day ones) makes the product look riskier. Leave it out of the bullets and tags.
+- **When a formula overlaps another brand on the page,** keep it if it's still the clearest description, and add a different distinct bullet (such as a proof point no other block uses) as the tiebreaker.
+- **Check the existing block against the actual linked product.** Flag any tag, Pro or tab line that doesn't match it (e.g. an "Exosome Formula" tag on a Classic minoxidil product, or a "minoxidil-free" line for a minoxidil formula) and propose a fix.
+
 When nothing passes all three checks, use a clear, accurate supporting bullet and accept one or two strong bullets plus a supporting one. Don't force a weak or risky claim.
 
 Claim accuracy:
 - Match the claim to its source: user-reported results stay user-reported ("Men report…"), never "Clinically shown…" unless the source says clinical.
 - Conditional guarantees get "terms apply."
+- Patient or customer counts must say who they cover. A brand-wide figure for a brand that sells other categories (Musely's 1.4M+ patients spans skincare and hair) is written neutrally ("1.4 million+ patients treated"; add "by [Brand]" if it could be misread), not as if it were this product's ("Trusted by over 1.4 million patients"). Verify the figure on the brand's site before using it.
 - Avoid comparative efficacy claims ("stronger than X") unless the brand substantiates them; "a step up from X" says the same thing more safely.
 - Write in plain, human phrasing ("40% denser and 43% thicker hair in clinical testing," not "+40% density, +43% thickness"), and avoid "X, not just Y" constructions.
 
