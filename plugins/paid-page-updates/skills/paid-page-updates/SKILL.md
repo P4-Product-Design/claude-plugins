@@ -49,7 +49,7 @@ Check each item yourself where you can, and tell the user what's done and what t
 2. **Notion access**: confirm you can fetch:
    - the Product Tasks data source `collection://4286402a-16cf-4fe0-ad9e-b598e0edeeb3`
    - the promo calendar `collection://797eccbd-ea46-4b12-ab79-2feccde442e4`
-   - Paid Page Update Notes (`400930dd-a5e0-8194-8d93-cb1986e43a8a`)
+   - Paid Page Update Notes (`437930dd-a5e0-8055-a590-fa3b14797d4c`)
    If any fail, the user needs to be given access in Notion.
 3. **Allowed domains** (cuts down on approval prompts): ask the user, or their admin, to add these under Settings → Capabilities on claude.ai:
    - prod.fortune.pillarfour.com
@@ -64,13 +64,13 @@ Check each item yourself where you can, and tell the user what's done and what t
 - The skill uses the prod roundup pages, so checks don't interfere with live tests.
 - Different affiliate links for the same product are just tracking. Deal checks look at one per product, and link audits check them all.
 - Every finding has a confidence level. "Didn't see the old offer" is low confidence; "saw a different offer" is high.
-- When a result is wrong, tell Claude why (e.g. "you have to click the CTA to see it"), and it's saved to the Notes ticket for next time.
+- When a result is wrong, tell Claude why (e.g. "you have to click the CTA to see it"), and it's saved to the Notes page for next time.
 
 End by offering to run a first deal check.
 
-## Reference: the Notes ticket
+## Reference: the Notes page
 
-Before any deal check or link audit, fetch **Paid Page Update Notes** (Notion page `400930dd-a5e0-8194-8d93-cb1986e43a8a`). It holds general rules, brand-specific checking notes and open issues. Follow its brand notes. They override the defaults below.
+Before any deal check or link audit, fetch **Paid Page Update Notes** (Notion page `437930dd-a5e0-8055-a590-fa3b14797d4c`). It holds general rules, brand-specific checking notes and open issues. Follow its brand notes. They override the defaults below.
 
 Whenever the user corrects a result (e.g. "click the CTA to see the $50 off", "that link is fine, it's for a test"), add or fix the brand note on that ticket in the right property callout and category toggle, so the next run checks it correctly. When they resolve an open issue, check it off.
 
