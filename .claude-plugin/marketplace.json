@@ -53,7 +53,7 @@
     {
       "name": "paid-page-updates",
       "source": "./plugins/paid-page-updates",
-      "description": "Checks NCOA, AARP and Fortune paid roundup pages for brand promo changes, audits affiliate links, logs page changes to the sprint Paid Page Updates ticket, adds promos to the Notion promo calendar, and posts daily promo reminders to Slack.",
+      "description": "Checks NCOA, AARP and Fortune paid roundup pages for brand promo changes, audits affiliate links, logs page changes to the sprint Paid Page Updates ticket, and adds promos to the Notion promo calendar.",
       "category": "productivity"
     },
     {

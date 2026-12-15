@@ -1,12 +1,12 @@
 # paid-page-updates
 
-Keeps the paid roundup pages (NCOA, AARP and Fortune) in sync with brand promos: checks brand sites for deal changes, audits affiliate links, logs page changes to the sprint "Paid Page Updates" Notion ticket, adds promos to the "Paid Promos Starting & Ending" calendar, and posts daily promo reminders to #paid-media-promos.
+Keeps the paid roundup pages (NCOA, AARP and Fortune) in sync with brand promos: checks brand sites for deal changes, audits affiliate links, logs page changes to the sprint "Paid Page Updates" Notion ticket, and adds promos to the "Paid Promos Starting & Ending" calendar.
 
 **Owner:** Luke Roosa. Install it from the [P4 plugin marketplace](../../README.md#install-one-time-per-person), which has every P4 plugin in one place.
 
 ## Prerequisites
 
-- Notion connected (required). Slack connected for the daily reminders.
+- Notion connected (required).
 - Claude desktop app open, with the session linked to your computer, for deal checks and link audits (they use the built-in browser).
 - New here? Ask for an "Overview" and the skill walks you through setup.
 

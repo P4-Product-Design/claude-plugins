@@ -1,7 +1,7 @@
 {
   "name": "paid-page-updates",
-  "version": "1.1.0",
-  "description": "Checks NCOA, AARP and Fortune paid roundup pages for brand promo changes, audits affiliate links, logs page changes to the sprint Paid Page Updates ticket, adds promos to the Notion promo calendar, and posts daily promo reminders to Slack.",
+  "version": "2.0.0",
+  "description": "Checks NCOA, AARP and Fortune paid roundup pages for brand promo changes, audits affiliate links, logs page changes to the sprint Paid Page Updates ticket, and adds promos to the Notion promo calendar.",
   "author": {
     "name": "Luke Roosa",
     "email": "luke.roosa@pillarfour.com"
@@ -11,7 +11,6 @@
     "promos",
     "affiliate-links",
     "notion",
-    "slack",
     "ncoa",
     "aarp",
     "fortune"
