@@ -70,7 +70,7 @@ End by offering to run a first deal check.
 
 ## Reference: the Notes page
 
-Before any deal check or link audit, fetch **Paid Updates Skills** (Notion page `437930dd-a5e0-8055-a590-fa3b14797d4c`). It replaced the old "Paid Page Update Notes" ticket on 12/15; don't read or write that ticket. It holds general rules, brand-specific checking notes and open issues. Follow its brand notes. They override the defaults below.
+Before any deal check or link audit, fetch **Paid Updates Skills** (Notion page `437930dd-a5e0-8055-a590-fa3b14797d4c`). It holds general rules, brand-specific checking notes and open issues. Follow its brand notes. They override the defaults below.
 
 Whenever the user corrects a result (e.g. "click the CTA to see the $50 off", "that link is fine, it's for a test"), add or fix the brand note on that page in the right property callout and category toggle, so the next run checks it correctly. When they resolve an open issue, check it off.
 
