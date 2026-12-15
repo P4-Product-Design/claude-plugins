@@ -39,7 +39,7 @@ Give a short overview of what the skill does:
 - **Log page changes in ticket**: adds page changes (typed in, or from before/after screenshots) to the current sprint's "Paid Page Updates" Notion ticket.
 - **Add promos to the calendar**: turns a pasted brand promo schedule into entries on the "Paid Promos Starting & Ending" Notion calendar.
 - **Run promo reminders**: posts start / ending-soon / ended reminders to #paid-media-promos. Runs on its own every weekday at 9:15 AM ET via the "Paid page promo reminders" scheduled task.
-- **Paid Page Update Notes**: a Notion ticket of brand-specific checking rules and open issues. The skill reads it before every check and adds to it whenever a result gets corrected.
+- **Paid Updates Skills (Notes page)**: a Notion page of brand-specific checking rules and open issues. The skill reads it before every check and adds to it whenever a result gets corrected.
 
 ## Step 2: Setup checklist
 
@@ -49,7 +49,7 @@ Check each item yourself where you can, and tell the user what's done and what t
 2. **Notion access**: confirm you can fetch:
    - the Product Tasks data source `collection://4286402a-16cf-4fe0-ad9e-b598e0edeeb3`
    - the promo calendar `collection://797eccbd-ea46-4b12-ab79-2feccde442e4`
-   - Paid Page Update Notes (`437930dd-a5e0-8055-a590-fa3b14797d4c`)
+   - Paid Updates Skills, the Notes page (`437930dd-a5e0-8055-a590-fa3b14797d4c`)
    If any fail, the user needs to be given access in Notion.
 3. **Allowed domains** (cuts down on approval prompts): ask the user, or their admin, to add these under Settings → Capabilities on claude.ai:
    - prod.fortune.pillarfour.com
@@ -70,9 +70,9 @@ End by offering to run a first deal check.
 
 ## Reference: the Notes page
 
-Before any deal check or link audit, fetch **Paid Page Update Notes** (Notion page `437930dd-a5e0-8055-a590-fa3b14797d4c`). It holds general rules, brand-specific checking notes and open issues. Follow its brand notes. They override the defaults below.
+Before any deal check or link audit, fetch **Paid Updates Skills** (Notion page `437930dd-a5e0-8055-a590-fa3b14797d4c`). It replaced the old "Paid Page Update Notes" ticket on 12/15; don't read or write that ticket. It holds general rules, brand-specific checking notes and open issues. Follow its brand notes. They override the defaults below.
 
-Whenever the user corrects a result (e.g. "click the CTA to see the $50 off", "that link is fine, it's for a test"), add or fix the brand note on that ticket in the right property callout and category toggle, so the next run checks it correctly. When they resolve an open issue, check it off.
+Whenever the user corrects a result (e.g. "click the CTA to see the $50 off", "that link is fine, it's for a test"), add or fix the brand note on that page in the right property callout and category toggle, so the next run checks it correctly. When they resolve an open issue, check it off.
 
 ## Reference: paid pages
 
@@ -139,13 +139,13 @@ Give every finding a confidence level and say what it's based on:
 
 # Part D: Check sites for deals
 
-1. Fetch the Notes ticket.
+1. Fetch the Notes page.
 2. Read the roundup pages for the chosen property or properties.
 3. **Group by unique product.** Different links for the same product are only tracking, so check one link per product (prefer the most common link). Separate products from the same brand (e.g. Audien Ion Pro 2 vs. Atom X) are each checked. Note any product whose promo text differs between pages; a stale header on one page is a finding in itself.
 4. Visit each product's brand page and compare it with our promo box.
 5. Report in this order:
    - **Promos that look changed**: table with Product (pages) | On our pages | Brand site now | Confidence
-   - **Offers our pages don't show**: products with no promo box whose brand is running an offer. Skip the ones the Notes ticket says are intentional, e.g. test pages.
+   - **Offers our pages don't show**: products with no promo box whose brand is running an offer. Skip the ones the Notes page says are intentional, e.g. test pages.
    - **Heads-up**: sale end dates or countdowns seen
    - **Couldn't check**, with the reason
    - **Matches**: one line listing them
@@ -154,7 +154,7 @@ Give every finding a confidence level and say what it's based on:
 
 # Part E: Audit links
 
-1. Fetch the Notes ticket.
+1. Fetch the Notes page.
 2. Read the roundup pages for the chosen properties. Collect **every** unique affiliate link, not one per product, since tracking variants can break separately.
 3. **Static checks** (from the HTML):
    - Every page loads (200).
@@ -162,9 +162,9 @@ Give every finding a confidence level and say what it's based on:
    - Intro-list / callout links match the product named in their text.
    - The product name matches the block's logo and images (e.g. a Shed logo labeled "Hers").
 4. **Landing checks**: navigate to each unique link (after the host swap), batching ~10 navigations per `browser_batch`. Check it lands on the right brand and product (use the page title and URL), not a homepage, 404 or the wrong partner page. Take a screenshot of anything suspicious to confirm the product section renders.
-5. Skip known-expected cases from the Notes ticket (e.g. Lifeline's NCOA page showing the AARP discount, the Medical Alert FREEEQUIP survey form, Ro blocked from Claude's browser).
+5. Skip known-expected cases from the Notes page (e.g. Lifeline's NCOA page showing the AARP discount, the Medical Alert FREEEQUIP survey form, Ro blocked from Claude's browser).
 6. Report: **Needs fixing** (table: Issue | Where | Confidence), **Worth a look**, **Couldn't verify**, then a one-line all-clear for everything else.
-7. Add new open issues to the Notes ticket if the user wants them tracked.
+7. Add new open issues to the Notes page if the user wants them tracked.
 
 # Part A: Log page changes to the sprint ticket
 
