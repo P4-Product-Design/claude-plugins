@@ -57,7 +57,7 @@ Check each item yourself where you can, and tell the user what's done and what t
    - aarp.pillarfour.com
    Test with `curl` on one page. A 200 means it worked. Changes usually only apply in a new session. Without them the skill still works, with two browser approvals per property.
 4. **Built-in browser**: deal checks and link audits need the Claude desktop app open, with the session linked to the user's computer. The first time each brand site is visited, the browser asks for permission. Tell the user to choose **"keep allowed"** so it's only asked once. The three pillarfour domains are treated as high-risk and ask on every action no matter what. That's expected.
-5. **Slack reminders** (optional): the reminder messages tag only Luke (`<@U091NCX1TTL>`). If the user isn't Luke, ask who should be tagged and look up their Slack IDs before running Part C. Luke's reminders already run automatically through the "Paid page promo reminders" scheduled task (weekdays 9:15 AM ET). For a different user, check their scheduled tasks first and, if they want reminders, offer to create their own weekday 9:15 AM America/New_York task with the prompt "Run today's paid page promo reminders using the paid-page-updates skill (Part C). Unattended run: no menus or questions."
+5. **Slack reminders** (optional): Luke's reminders already run automatically through the "Paid page promo reminders" scheduled task (weekdays 9:15 AM ET). For a different user, check their scheduled tasks first and, if they want reminders, offer to create their own weekday 9:15 AM America/New_York task with the prompt "Run today's paid page promo reminders using the paid-page-updates skill (Part C). Unattended run: no menus or questions."
 
 ## Step 3: Tips
 
@@ -303,13 +303,9 @@ Entries without an end date only get a Starts reminder.
 
 Read today's messages in #paid-media-promos (since 00:00 America/New_York). If a reminder of the same type for the same brand and date range is already there (e.g. the task ran twice), don't post it again.
 
-## Step 4: Who to ping
+## Step 4: Post the messages
 
-- **Luke** (`<@U091NCX1TTL>`) on every reminder, and **nobody else**. Don't tag Grant, Tom or anyone else unless Luke changes this.
-
-## Step 5: Post the messages
-
-One message per due reminder. End each with a blank line and then this line, linking the "Paid Page Updates" sprint ticket that covers the day the message is sent (find it as in Part A, Step 2). The link text is the ticket's full title, in Slack link syntax:
+One message per due reminder. Don't @-mention anyone. End each with a blank line and then this line, linking the "Paid Page Updates" sprint ticket that covers the day the message is sent (find it as in Part A, Step 2). The link text is the ticket's full title, in Slack link syntax:
 
 ```
 For more information, check the current <TICKET_URL|Paid Page Updates 10/13-10/26>.
@@ -319,7 +315,6 @@ For more information, check the current <TICKET_URL|Paid Page Updates 10/13-10/2
 
 Starts:
 ```
-<@U091NCX1TTL>
 :alarm_clock: <Brand> sale starts today (<M/D>–<M/D>): <Sale name>: <offer>. Update the paid pages.
 
 For more information, check the current <TICKET_URL|TICKET_TITLE>.
@@ -328,7 +323,6 @@ For more information, check the current <TICKET_URL|TICKET_TITLE>.
 
 Ending soon, with a next promo on the calendar (another entry for the same brand that starts after this promo's start date and ends after its end date):
 ```
-<@U091NCX1TTL>
 :hourglass_flowing_sand: _<Brand> promo ends in 2 days (<M/D>):_
 • _Ending:_ <Sale name>: <offer> (runs <M/D>–<M/D>)
 • _Next up:_ <Sale name>: <offer> (<M/D>–<M/D>)
@@ -338,7 +332,6 @@ For more information, check the current <TICKET_URL|TICKET_TITLE>.
 
 Ending soon, nothing next on the calendar:
 ```
-<@U091NCX1TTL>
 :hourglass_flowing_sand: _<Brand> promo ends in 2 days (<M/D>):_
 • _Ending:_ <Sale name>: <offer> (runs <M/D>–<M/D>)
 • _Next up:_ Nothing on the calendar yet.
@@ -349,12 +342,11 @@ For more information, check the current <TICKET_URL|TICKET_TITLE>.
 
 Ended:
 ```
-<@U091NCX1TTL>
 :white_check_mark: <Brand> sale ended <M/D>: <Sale name>: <offer> is over. Revert or update the paid pages.
 
 For more information, check the current <TICKET_URL|TICKET_TITLE>.
 ```
 
-## Step 6: Summarize
+## Step 5: Summarize
 
 End the run with a short summary: which reminders were posted (brand and type), anything skipped as already posted, and any calendar entries that couldn't be parsed. If nothing was due, say so in one line.
