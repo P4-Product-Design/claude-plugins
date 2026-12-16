@@ -1,6 +1,6 @@
 ---
 name: "paid-page-updates"
-description: "Luke's paid page workflows: check brand sites for deal changes, audit affiliate links, log page changes to the sprint ticket, add promos to the calendar, and first-time setup."
+description: "Paid page workflows for NCOA, AARP and Fortune: check brand sites for deal changes, audit affiliate links, log page changes to the sprint ticket, add promos to the calendar, and first-time setup."
 ---
 
 # Paid Page Updates
@@ -28,7 +28,7 @@ For **Parts D and E**, follow up with the property: All / NCOA / AARP / Fortune.
 
 # Part F: First-time setup & overview
 
-For someone new to the skill (or Luke on a new computer or account). Walk through it conversationally. Don't dump everything at once.
+For someone new to the skill, or anyone setting it up on a new computer or account. Walk through it conversationally. Don't dump everything at once.
 
 ## Step 1: Overview
 
