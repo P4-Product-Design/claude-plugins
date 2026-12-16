@@ -54,7 +54,8 @@ Check each item yourself where you can, and tell the user what's done and what t
    - shop.ncoa.pillarfour.com
    - aarp.pillarfour.com
    Test with `curl` on one page. A 200 means it worked. Changes usually only apply in a new session. Without them the skill still works, with two browser approvals per property.
-4. **Built-in browser**: deal checks and link audits need the Claude desktop app open, with the session linked to the user's computer. The first time each brand site is visited, the browser asks for permission. Tell the user to choose **"keep allowed"** so it's only asked once. The three pillarfour domains are treated as high-risk and ask on every action no matter what. That's expected.
+4. **Google sign-in**: the page lists come from two Google Sheets (Fortune Paid P&L and Well Paid LPs), which are read in the built-in browser. Open the sheet there and, if it shows a Google sign-in page, ask the user to sign in once. The sign-in is saved for later runs. The user also needs view access to both sheets.
+5. **Built-in browser**: deal checks and link audits need the Claude desktop app open, with the session linked to the user's computer. The first time each brand site is visited, the browser asks for permission. Tell the user to choose **"keep allowed"** so it's only asked once. The three pillarfour domains are treated as high-risk and ask on every action no matter what. That's expected.
 
 ## Step 3: Tips
 
@@ -73,18 +74,20 @@ Whenever the user corrects a result (e.g. "click the CTA to see the $50 off", "t
 
 ## Reference: paid pages
 
-Use these prod roundup pages. They avoid interfering with live tests.
+Use the prod roundup pages. They avoid interfering with live tests. The page lists live in two Google Sheets. Read them fresh on every run, since pages go live and come down often. Check only pages marked live, using the prod URL, and skip everything else in deal checks and link audits.
 
-**Fortune** (`https://prod.fortune.pillarfour.com/<slug>/`):
-best-creatine-for-men, best-creatine-supplements-pmx, best-creatine-gummies, best-protein-powders, best-protein-powders-for-women, best-protein-powders-for-men, best-protein-powders-for-weight-loss, best-whey-protein-powders, best-tasting-protein-powders, best-protein-powders-for-muscle-gain, best-clean-protein-powders, best-protein-powders-pmx, best-pre-workouts, best-pre-workouts-for-women, best-pre-workouts-for-men, best-pre-workouts-for-weight-loss, best-pre-workouts-pmx, best-hair-loss-treatments, best-hair-loss-treatments-pmx, best-hair-loss-treatments-men, best-hair-loss-treatments-women, best-hair-loss-treatments-2, best-hair-loss-treatments-2-pmx, best-hair-loss-treatments-3, keeps-hair-loss-review, best-nmn-supplements, best-nmn-supplements-pmx, best-weight-loss-medications, best-glp-1s, best-semaglutides, best-tirzepatides, best-weight-loss-medications-rm, ag1-review, best-online-trt
+| Property | Sheet tab | Prod URL column | Live when |
+|---|---|---|---|
+| **Fortune** | "All pages" in [Fortune Paid P&L](https://docs.google.com/spreadsheets/d/1N-TaHMGlQjywHc776d-bwqRlCHazjBVxnNTMAkFTXZw/edit?gid=261360025) (sheet `1N-TaHMGlQjywHc776d-bwqRlCHazjBVxnNTMAkFTXZw`, gid `261360025`) | Prod | Live = TRUE |
+| **NCOA** | "NEW" in [Well Paid LPs](https://docs.google.com/spreadsheets/d/1LeZAR7vrBjdjk0ZHnS7gyBuy-ph3fvGFVk0inUueQtg/edit?gid=625172482) (sheet `1LeZAR7vrBjdjk0ZHnS7gyBuy-ph3fvGFVk0inUueQtg`, gid `625172482`) | Prod Link | Status = Live |
+| **AARP** | "AARP MAS" in [Well Paid LPs](https://docs.google.com/spreadsheets/d/1LeZAR7vrBjdjk0ZHnS7gyBuy-ph3fvGFVk0inUueQtg/edit?gid=1783766) (sheet `1LeZAR7vrBjdjk0ZHnS7gyBuy-ph3fvGFVk0inUueQtg`, gid `1783766`) | Prod Link | Status = Live |
 
-(ag1-review is a single-brand AG1 roundup: check each AG1 product's own offer on drinkag1.com.)
+- **How to read a tab:** the Drive connector only returns a sheet's first tab, and these workbooks are too large to export whole. In the built-in browser (signed in to Google), open any `docs.google.com/spreadsheets` page, then run one `javascript_tool` call on that tab that `fetch()`es `/spreadsheets/d/<sheet id>/export?format=csv&gid=<gid>` for each tab you need. Parse the CSV properly: some cells (keywords) hold line breaks inside quotes. The header row isn't always the first row (the Well Paid LPs tabs start with a blank row), so find the row that holds the column names.
+- **Live means exactly that value.** A blank or "NOT LIVE" status, or FALSE, is not live. If a row has no prod URL, skip it.
+- **Duplicates:** if the same page appears in more than one row, treat it as live when any of its rows is live, and mention the duplicate.
+- **Sign-in:** if the browser lands on a Google sign-in page, ask the user to sign in to Google in the built-in browser pane, then retry. Don't fall back to an old page list.
 
-**NCOA** (`https://shop.ncoa.pillarfour.com/<slug>/`):
-best-hearing-aids-nb, best-otc-hearing-aids-nb, best-hearing-aids-nb-pmx, audien-hearing-aids-review, best-medical-alert-systems-nb, best-medical-alert-systems-nb-2 through best-medical-alert-systems-nb-12, best-medical-alert-systems-pmax-d
-
-**AARP** (`https://aarp.pillarfour.com/<slug>/`):
-best-medical-alert-systems, best-medical-alert-systems-m, best-medical-alert-systems-fall-detection, best-life-alert-alternatives
+(ag1-review, when live, is a single-brand AG1 roundup: check each AG1 product's own offer on drinkag1.com.)
 
 If the user gives a different page list, use theirs.
 
@@ -137,7 +140,7 @@ Give every finding a confidence level and say what it's based on:
 # Part D: Check sites for deals
 
 1. Fetch the Notes page.
-2. Read the roundup pages for the chosen property or properties.
+2. Get the live pages for each chosen property from its sheet tab (see Reference: paid pages). Then read the roundup pages for the chosen property or properties.
 3. **Group by unique product.** Different links for the same product are only tracking, so check one link per product (prefer the most common link). Separate products from the same brand (e.g. Audien Ion Pro 2 vs. Atom X) are each checked. Note any product whose promo text differs between pages; a stale header on one page is a finding in itself.
 4. Visit each product's brand page and compare it with our promo box.
 5. Report in this order:
@@ -158,7 +161,7 @@ Give every finding a confidence level and say what it's based on:
 # Part E: Audit links
 
 1. Fetch the Notes page.
-2. Read the roundup pages for the chosen properties. Collect **every** unique affiliate link, not one per product, since tracking variants can break separately.
+2. Get the live pages for each chosen property from its sheet tab (see Reference: paid pages). Then read the roundup pages for the chosen properties. Collect **every** unique affiliate link, not one per product, since tracking variants can break separately.
 3. **Static checks** (from the HTML):
    - Every page loads (200).
    - A product block's links all point to the same product, and the link slug matches the block's brand.
