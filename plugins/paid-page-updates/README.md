@@ -2,7 +2,7 @@
 
 Keeps the paid roundup pages (NCOA, AARP and Fortune) in sync with brand promos: checks brand sites for deal changes, audits affiliate links, logs page changes to the sprint "Paid Page Updates" Notion ticket, and adds promos to the "Paid Promos Starting & Ending" calendar.
 
-**Owner:** Luke Roosa. Install it from the [P4 plugin marketplace](../../README.md#install-one-time-per-person), which has every P4 plugin in one place.
+**Owner:** Audrey McGlynn. Install it from the [P4 plugin marketplace](../../README.md#install-one-time-per-person), which has every P4 plugin in one place.
 
 ## Prerequisites
 

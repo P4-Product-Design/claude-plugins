@@ -50,16 +50,16 @@ Check each item yourself where you can, and tell the user what's done and what t
    - Paid Updates Skills, the Notes page (`437930dd-a5e0-8055-a590-fa3b14797d4c`)
    If any fail, the user needs to be given access in Notion.
 3. **Allowed domains** (cuts down on approval prompts): ask the user, or their admin, to add these under Settings → Capabilities on claude.ai:
-   - prod.fortune.pillarfour.com
-   - shop.ncoa.pillarfour.com
-   - aarp.pillarfour.com
-   Test with `curl` on one page. A 200 means it worked. Changes usually only apply in a new session. Without them the skill still works, with two browser approvals per property.
+   - shop.fortune.com
+   - shop.ncoa.org
+   - smartpicks.aarp.org
+   Test with `curl` on one page. A 200 means it worked. Changes usually only apply in a new session. Without them the skill still works through the built-in browser.
 4. **Google sign-in**: the page lists come from two Google Sheets (Fortune Paid P&L and Well Paid LPs), which are read in the built-in browser. Open the sheet there and, if it shows a Google sign-in page, ask the user to sign in once. The sign-in is saved for later runs. The user also needs view access to both sheets.
-5. **Built-in browser**: deal checks and link audits need the Claude desktop app open, with the session linked to the user's computer. The first time each brand site is visited, the browser asks for permission. Tell the user to choose **"keep allowed"** so it's only asked once. The three pillarfour domains are treated as high-risk and ask on every action no matter what. That's expected.
+5. **Built-in browser**: deal checks and link audits need the Claude desktop app open, with the session linked to the user's computer. The first time each brand site is visited, the browser asks for permission. Tell the user to choose **"keep allowed"** so it's only asked once.
 
 ## Step 3: Tips
 
-- The skill uses the prod roundup pages, so checks don't interfere with live tests.
+- The skill reads the live roundup pages listed in the Fortune Paid P&L and Well Paid LPs sheets, and only the ones marked live.
 - Different affiliate links for the same product are just tracking. Deal checks look at one per product, and link audits check them all.
 - Every finding has a confidence level. "Didn't see the old offer" is low confidence; "saw a different offer" is high.
 - When a result is wrong, tell Claude why (e.g. "you have to click the CTA to see it"), and it's saved to the Notes page for next time.
@@ -74,16 +74,16 @@ Whenever the user corrects a result (e.g. "click the CTA to see the $50 off", "t
 
 ## Reference: paid pages
 
-Use the prod roundup pages. They avoid interfering with live tests. The page lists live in two Google Sheets. Read them fresh on every run, since pages go live and come down often. Check only pages marked live, using the prod URL, and skip everything else in deal checks and link audits.
+Use the live roundup pages (shop.fortune.com, shop.ncoa.org, smartpicks.aarp.org), not the prod or pillarfour URLs. The page lists live in two Google Sheets. Read them fresh on every run, since pages go live and come down often. Check only pages marked live, using the live URL column, and skip everything else in deal checks and link audits.
 
-| Property | Sheet tab | Prod URL column | Live when |
+| Property | Sheet tab | URL column | Live when |
 |---|---|---|---|
-| **Fortune** | "All pages" in [Fortune Paid P&L](https://docs.google.com/spreadsheets/d/1N-TaHMGlQjywHc776d-bwqRlCHazjBVxnNTMAkFTXZw/edit?gid=261360025) (sheet `1N-TaHMGlQjywHc776d-bwqRlCHazjBVxnNTMAkFTXZw`, gid `261360025`) | Prod | Live = TRUE |
-| **NCOA** | "NEW" in [Well Paid LPs](https://docs.google.com/spreadsheets/d/1LeZAR7vrBjdjk0ZHnS7gyBuy-ph3fvGFVk0inUueQtg/edit?gid=625172482) (sheet `1LeZAR7vrBjdjk0ZHnS7gyBuy-ph3fvGFVk0inUueQtg`, gid `625172482`) | Prod Link | Status = Live |
-| **AARP** | "AARP MAS" in [Well Paid LPs](https://docs.google.com/spreadsheets/d/1LeZAR7vrBjdjk0ZHnS7gyBuy-ph3fvGFVk0inUueQtg/edit?gid=1783766) (sheet `1LeZAR7vrBjdjk0ZHnS7gyBuy-ph3fvGFVk0inUueQtg`, gid `1783766`) | Prod Link | Status = Live |
+| **Fortune** | "All pages" in [Fortune Paid P&L](https://docs.google.com/spreadsheets/d/1N-TaHMGlQjywHc776d-bwqRlCHazjBVxnNTMAkFTXZw/edit?gid=261360025) (sheet `1N-TaHMGlQjywHc776d-bwqRlCHazjBVxnNTMAkFTXZw`, gid `261360025`) | Live Page | Live = TRUE |
+| **NCOA** | "NEW" in [Well Paid LPs](https://docs.google.com/spreadsheets/d/1LeZAR7vrBjdjk0ZHnS7gyBuy-ph3fvGFVk0inUueQtg/edit?gid=625172482) (sheet `1LeZAR7vrBjdjk0ZHnS7gyBuy-ph3fvGFVk0inUueQtg`, gid `625172482`) | Landing Page | Status = Live |
+| **AARP** | "AARP MAS" in [Well Paid LPs](https://docs.google.com/spreadsheets/d/1LeZAR7vrBjdjk0ZHnS7gyBuy-ph3fvGFVk0inUueQtg/edit?gid=1783766) (sheet `1LeZAR7vrBjdjk0ZHnS7gyBuy-ph3fvGFVk0inUueQtg`, gid `1783766`) | Landing Page | Status = Live |
 
 - **How to read a tab:** the Drive connector only returns a sheet's first tab, and these workbooks are too large to export whole. In the built-in browser (signed in to Google), open any `docs.google.com/spreadsheets` page, then run one `javascript_tool` call on that tab that `fetch()`es `/spreadsheets/d/<sheet id>/export?format=csv&gid=<gid>` for each tab you need. Parse the CSV properly: some cells (keywords) hold line breaks inside quotes. The header row isn't always the first row (the Well Paid LPs tabs start with a blank row), so find the row that holds the column names.
-- **Live means exactly that value.** A blank or "NOT LIVE" status, or FALSE, is not live. If a row has no prod URL, skip it.
+- **Live means exactly that value.** A blank or "NOT LIVE" status, or FALSE, is not live. If a row has no URL in that column, skip it.
 - **Duplicates:** if the same page appears in more than one row, treat it as live when any of its rows is live, and mention the duplicate.
 - **Sign-in:** if the browser lands on a Google sign-in page, ask the user to sign in to Google in the built-in browser pane, then retry. Don't fall back to an old page list.
 
@@ -91,21 +91,14 @@ Use the prod roundup pages. They avoid interfering with live tests. The page lis
 
 If the user gives a different page list, use theirs.
 
-**Affiliate link hosts.** Links on the prod pages can use the pillarfour host. That's expected, not a bug. Swap the host before visiting:
-- prod.fortune.pillarfour.com/go/ → shop.fortune.com/go/
-- shop.ncoa.pillarfour.com/go/ → shop.ncoa.org/go/
-- aarp.pillarfour.com/go/ → smartpicks.aarp.org/go/
-bit.ly and Amazon links are visited as-is.
+**Affiliate links** on the live pages already use the live hosts (shop.fortune.com/go/, shop.ncoa.org/go/, smartpicks.aarp.org/go/). Visit them as-is, along with bit.ly and Amazon links.
 
 ## Reference: reading the roundup pages
 
 Read every page of a property in **one batch**:
 
 1. **Try the direct route first.** In the cloud shell, `curl` one page. If it returns 200, fetch all of the property's pages that way and parse the HTML. No browser prompts are needed.
-2. **If curl is blocked, use the built-in browser.** The pillarfour domains are treated as high-risk, so each browser action needs a one-time approval. Keep it to two approvals per property:
-   - `request_access` (scope "once") → `navigate` to the property's first page
-   - `request_access` (scope "once") → one `javascript_tool` call that `fetch()`es every page of the property (same origin), parses each with `DOMParser`, and returns all the extracted data at once.
-   Never take extra per-page or follow-up actions on the pillarfour domains. If more data is needed, get it all in that one script.
+2. **If curl is blocked, use the built-in browser.** `navigate` to the property's first live page, then run one `javascript_tool` call that `fetch()`es every page of the property (same origin), parses each with `DOMParser`, and returns all the extracted data at once. Live pages can run A/B tests that change the page in the browser. `fetch()` returns the page's own HTML without those test changes, which is what the promo boxes should be compared against.
 
 In the script, for each page, extract:
 - **Product blocks**: elements matching `[class*="product-container"]`, plus Product Block Lite rows (`[class*="block-lite"]`). For each block:
@@ -114,7 +107,7 @@ In the script, for each page, extract:
   - every affiliate link in the block (`a[href*="/go/"], a[href*="bit.ly"], a[href*="amazon"]`) and its link text
 - **Affiliate links outside blocks** (intro lists, top-pick callouts, buttons) with their link text
 
-Return compact results grouped by **product name**, with each distinct promo text and the pages it appears on. Don't trust a single selector. If a property returns zero blocks or a product has no name, inspect the class names and adjust before concluding anything.
+Return compact results grouped by **product name**, with each distinct promo text and the pages it appears on. Only count top-level blocks (skip blocks nested inside another block); the live AARP pages match the block selectors many times over. Don't trust a single selector. If a property returns zero blocks or a product has no name, inspect the class names and adjust before concluding anything.
 
 ## Reference: checking a brand page
 
@@ -167,7 +160,7 @@ Give every finding a confidence level and say what it's based on:
    - A product block's links all point to the same product, and the link slug matches the block's brand.
    - Intro-list / callout links match the product named in their text.
    - The product name matches the block's logo and images (e.g. a Shed logo labeled "Hers").
-4. **Landing checks**: navigate to each unique link (after the host swap), batching ~10 navigations per `browser_batch`. Check it lands on the right brand and product (use the page title and URL), not a homepage, 404 or the wrong partner page. Take a screenshot of anything suspicious to confirm the product section renders.
+4. **Landing checks**: navigate to each unique link, batching ~10 navigations per `browser_batch`. Check it lands on the right brand and product (use the page title and URL), not a homepage, 404 or the wrong partner page. Take a screenshot of anything suspicious to confirm the product section renders.
 5. Skip known-expected cases from the Notes page (e.g. Lifeline's NCOA page showing the AARP discount, the Medical Alert FREEEQUIP survey form, Ro blocked from Claude's browser).
 6. Report: **Needs fixing** (table: Issue | Where | Confidence), **Worth a look**, **Couldn't verify**, then a one-line all-clear for everything else.
 7. Add new open issues to the Notes page if the user wants them tracked.
