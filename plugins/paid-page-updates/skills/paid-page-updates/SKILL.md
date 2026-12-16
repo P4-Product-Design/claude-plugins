@@ -78,7 +78,7 @@ Use these prod roundup pages. They avoid interfering with live tests.
 **Fortune** (`https://prod.fortune.pillarfour.com/<slug>/`):
 best-creatine-for-men, best-creatine-supplements-pmx, best-creatine-gummies, best-protein-powders, best-protein-powders-for-women, best-protein-powders-for-men, best-protein-powders-for-weight-loss, best-whey-protein-powders, best-tasting-protein-powders, best-protein-powders-for-muscle-gain, best-clean-protein-powders, best-protein-powders-pmx, best-pre-workouts, best-pre-workouts-for-women, best-pre-workouts-for-men, best-pre-workouts-for-weight-loss, best-pre-workouts-pmx, best-hair-loss-treatments, best-hair-loss-treatments-pmx, best-hair-loss-treatments-men, best-hair-loss-treatments-women, best-hair-loss-treatments-2, best-hair-loss-treatments-2-pmx, best-hair-loss-treatments-3, keeps-hair-loss-review, best-nmn-supplements, best-nmn-supplements-pmx, best-weight-loss-medications, best-glp-1s, best-semaglutides, best-tirzepatides, best-weight-loss-medications-rm, ag1-review, best-online-trt
 
-(ag1-review is a single-brand AG1 roundup: check each AG1 product's own offer on drinkag1.com, and note the end date of AG1's sitewide holiday offer when shown.)
+(ag1-review is a single-brand AG1 roundup: check each AG1 product's own offer on drinkag1.com.)
 
 **NCOA** (`https://shop.ncoa.pillarfour.com/<slug>/`):
 best-hearing-aids-nb, best-otc-hearing-aids-nb, best-hearing-aids-nb-pmx, audien-hearing-aids-review, best-medical-alert-systems-nb, best-medical-alert-systems-nb-2 through best-medical-alert-systems-nb-12, best-medical-alert-systems-pmax-d
@@ -141,12 +141,18 @@ Give every finding a confidence level and say what it's based on:
 3. **Group by unique product.** Different links for the same product are only tracking, so check one link per product (prefer the most common link). Separate products from the same brand (e.g. Audien Ion Pro 2 vs. Atom X) are each checked. Note any product whose promo text differs between pages; a stale header on one page is a finding in itself.
 4. Visit each product's brand page and compare it with our promo box.
 5. Report in this order:
-   - **Promos that look changed**: table with Product (pages) | On our pages | Brand site now | Confidence
+   - **One table** with Product (pages) | On our pages | Brand site now | Source | Confidence | Suggested copy.
+     - Source is just the link to the brand page where the promo was found.
+     - Put any sale beyond plain Subscribe & Save in the table (sitewide sales, bundle deals, free gifts), even when our box still matches. Suggest "Keep as is" when no change is needed.
+     - When 2+ products from the same brand have the same promo (on our pages and on the brand site), put them in one row.
+     - Order the rows by product type (e.g. Medical Alert, Hearing Aids, Hair Loss, Creatine, Protein, NMN, TRT), not by confidence. Don't add a Type column; the order is enough.
+     - On a rerun, mark rows whose brand site changed since the last run with **(new)**.
    - **Offers our pages don't show**: products with no promo box whose brand is running an offer. Skip the ones the Notes page says are intentional, e.g. test pages.
-   - **Heads-up**: sale end dates or countdowns seen
    - **Couldn't check**, with the reason
-   - **Matches**: one line listing them
-6. Suggest copy in the house style: `**Header:** offer text`. Match the brand's own wording where possible. Drop "up to" when it's the exact amount. Never say "Final Sale" if the brand offers a trial or returns.
+   - **Matches**: a one-line count only. Don't list them.
+
+   Don't flag upcoming sale end dates or countdowns. Only flag a promo once its sale has actually ended.
+6. Suggest copy in the house style: `**Header:** offer text`. Match the brand's own wording where possible. Drop "up to" when it's the exact amount. Never say "Final Sale" if the brand offers a trial or returns. Don't use the product's actual price (e.g. "Get it for just $9.99"). Use percent off, or a dollar discount when that's how the brand frames the promo ("$500 off" is fine). If there's no way to word the offer without the price, flag it instead of guessing.
 7. Offer to log confirmed changes to the sprint ticket once the pages are updated (Part A).
 
 # Part E: Audit links
